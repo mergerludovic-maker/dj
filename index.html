@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ff00a8">
+<title>DJ Lulu’s — Le grand bal du mauvais goût</title>
+<style>
+:root{
+ --pink:#ff00a8;--lime:#c8ff00;--cyan:#00f5ff;--orange:#ff6a00;--purple:#6b00ff;
+ --ink:#21002e;--paper:#fff6a8;--dark:#180024;
+}
+*{box-sizing:border-box}
+body{margin:0;color:white;font-family:Impact,"Arial Black",system-ui,sans-serif;min-height:100vh;
+ background:repeating-linear-gradient(135deg,#ff00a8 0 18px,#6b00ff 18px 36px,#00d9ff 36px 54px,#ffef00 54px 72px);
+}
+button,input,select{font:inherit}
+button{border:3px solid var(--dark);border-radius:13px;padding:12px 17px;font-weight:1000;cursor:pointer;color:var(--dark);background:var(--lime);box-shadow:5px 5px 0 var(--dark);text-transform:uppercase;transition:.12s}
+button:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 var(--dark)}
+button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--dark)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:4px dashed white;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 24px));margin:auto;padding:16px 0 35px}
+header{text-align:center;background:var(--paper);color:var(--dark);border:5px solid var(--dark);border-radius:22px;padding:15px 12px;margin:6px 0 15px;box-shadow:8px 8px 0 var(--dark);transform:rotate(-.5deg)}
+.kicker{font-size:.8rem;letter-spacing:.18em;font-weight:1000}
+h1{font-size:clamp(3rem,10vw,6.6rem);line-height:.86;margin:8px 0;text-transform:uppercase;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan);letter-spacing:-.06em}
+h1 span{color:var(--purple)}
+.subtitle{font-family:system-ui,sans-serif;font-weight:900;margin:13px 0 2px}
+.grid{display:grid;grid-template-columns:1.55fr .8fr;gap:15px;align-items:start}
+.panel{background:var(--dark);border:4px solid var(--lime);border-radius:19px;padding:18px;box-shadow:7px 7px 0 #12001c}
+.play{padding:clamp(15px,3vw,27px)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-block;background:var(--cyan);color:var(--dark);border:2px solid var(--dark);border-radius:99px;padding:6px 11px;font-size:.78rem;font-weight:1000}
+.card{min-height:340px;margin:15px 0;border:5px solid var(--dark);border-radius:20px;padding:clamp(20px,4vw,36px);color:var(--dark);
+ background:linear-gradient(135deg,var(--paper),#ffb8ec 58%,#a7ffff);box-shadow:inset 0 0 0 5px white;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.card:before{content:"★ ✦ ★";position:absolute;right:-8px;bottom:-38px;font-size:8rem;color:var(--pink);opacity:.2;transform:rotate(-18deg)}
+.cardtop{display:flex;justify-content:space-between;gap:10px;position:relative;z-index:1}
+.cat{font-size:.8rem;text-transform:uppercase;letter-spacing:.13em;background:var(--pink);color:white;padding:6px 9px;border:2px solid var(--dark);border-radius:8px}
+.count{font-size:.82rem;font-weight:1000}
+.phrase{font-family:system-ui,sans-serif;font-weight:1000;font-size:clamp(1.7rem,4vw,2.7rem);line-height:1.13;letter-spacing:-.045em;position:relative;z-index:1;margin:24px 0}
+.tip{font-family:system-ui,sans-serif;font-weight:800;font-size:.88rem;position:relative;z-index:1}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.actions .draw{flex:1;min-width:190px;background:var(--pink);color:white;font-size:1.1rem}
+.actions .alt{background:var(--cyan)}
+.actions .danger{background:#ff986b}
+.side{display:grid;gap:14px}
+h2{font-size:1.1rem;margin:0 0 12px;color:var(--lime);text-transform:uppercase}
+label{display:block;font:800 .8rem system-ui,sans-serif;color:#f5dfff;margin-bottom:6px}
+select,input{width:100%;padding:10px;border:2px solid var(--cyan);border-radius:9px;background:#300044;color:white;font-weight:800}
+.smallnote{font: .8rem/1.5 system-ui,sans-serif;color:#e3cce9}
+.timer{font-size:3.3rem;line-height:1;color:var(--lime);font-variant-numeric:tabular-nums;text-align:center;margin:10px 0}
+.timer-buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.timer-buttons button{padding:8px 12px;font-size:.8rem}
+.score-row{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px dashed #7d4594;font:800 .9rem system-ui,sans-serif}
+.score-row:last-child{border:0}
+.score-row .name{flex:1;overflow-wrap:anywhere}
+.score-row strong{color:var(--lime);min-width:42px;text-align:right}
+.score-row button{padding:3px 9px;box-shadow:2px 2px 0 #08000d;border-width:2px}
+.add{display:flex;gap:7px;margin-top:10px}.add input{min-width:0;flex:1}.add button{padding:8px 10px}
+.rulelist{font: .85rem/1.5 system-ui,sans-serif;color:#f1ddf5;padding-left:19px;margin:0}
+.rulelist li+li{margin-top:5px}
+.toast{font:800 .82rem system-ui,sans-serif;color:var(--cyan);min-height:22px;margin-top:9px}
+.fullscreenbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+footer{text-align:center;color:white;text-shadow:2px 2px #24002c;font:900 .78rem system-ui,sans-serif;margin:19px 0}
+body.party .card{animation:party .8s infinite alternate;box-shadow:0 0 28px var(--cyan),inset 0 0 0 5px white}
+body.party header{animation:wobble .4s infinite alternate}
+@keyframes party{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(65deg)}}
+@keyframes wobble{from{transform:rotate(-1deg)}to{transform:rotate(1deg)}}
+@media(max-width:780px){.grid{grid-template-columns:1fr}.card{min-height:290px}.wrap{width:min(100% - 18px,650px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+ <div class="kicker">✦ LE BAL DU MAUVAIS GOÛT ✦</div>
+ <h1>DJ <span>LULU’S</span></h1>
+ <p class="subtitle">MICRO EN FOLIE · PAILLETTES, DÉHANCHÉS & ANNONCES CATASTROPHIQUES</p>
+</header>
+<div class="grid">
+<section class="panel play" aria-label="Jeu DJ Lulu's">
+ <div class="toolbar"><span class="chip" id="remaining">50 cartes restantes</span><span class="chip">🎉 FAIS DU BRUIT !</span></div>
+ <article class="card" aria-live="polite">
+  <div class="cardtop"><span class="cat" id="category">DJ de camping</span><span class="count" id="number">CARTE 01 / 50</span></div>
+  <div class="phrase" id="phrase">Bienvenue au bal ! Prenez une grande inspiration… et perdez toute dignité !</div>
+  <div class="tip" id="tip">🎙️ Consigne : annonce ça comme si tu étais en direct sur NRJ.</div>
+ </article>
+ <div class="actions">
+  <button class="draw" id="draw">🎤 Piocher une carte</button>
+  <button class="alt" id="speak">🔊 Le dire</button>
+  <button class="danger" id="sound">🔔 Bruitage : OFF</button>
+ </div>
+ <div class="fullscreenbar">
+  <button class="alt" id="party">🪩 Mode boule à facettes</button>
+  <button id="fullscreen">⛶ Plein écran</button>
+  <button class="danger" id="restart">↻ Nouveau paquet</button>
+ </div>
+ <div class="toast" id="toast" role="status"></div>
+</section>
+<aside class="side">
+ <section class="panel">
+  <h2>🎛️ Choix du paquet</h2>
+  <label for="filter">Catégorie de cartes</label>
+  <select id="filter">
+   <option value="all">Toutes les catégories</option><option value="beauf">DJ Beaufs de compétition</option><option value="mariage">DJ de mariage</option><option value="ringard">DJ Ringard</option><option value="malaise">Malaise en public</option><option value="province">DJ du 77</option><option value="absurde">N'importe quoi</option><option value="incontrolable">DJ à la 86</option><option value="culte">DJ de compét</option>
+  </select>
+  <p class="smallnote">Pioche sans remise : une carte jouée ne revient pas avant le prochain paquet.</p>
+ </section>
+ <section class="panel">
+  <h2>⏱️ Chrono du ridicule</h2>
+  <div class="timer" id="timer">00:30</div>
+  <div class="timer-buttons"><button id="startTimer">▶ Démarrer</button><button class="alt" id="pauseTimer">Ⅱ Pause</button><button class="danger" id="resetTimer">↺ 30 s</button></div>
+  <p class="smallnote">Le joueur a 30 secondes pour faire son annonce. À zéro : tout le monde applaudit (ou hue gentiment) !</p>
+ </section>
+ <section class="panel">
+  <h2>🏆 Les champions du dancefloor</h2>
+  <div id="scores"></div>
+  <div class="add"><input id="playerName" maxlength="22" placeholder="Nom du joueur" aria-label="Nom du joueur"><button id="addPlayer">+ Ajouter</button></div>
+  <button class="danger" id="resetScores" style="margin-top:10px">Remise à zéro</button>
+ </section>
+ <section class="panel">
+  <h2>📋 Règles express</h2>
+  <ol class="rulelist"><li>Pioche une annonce.</li><li>Joue-la comme un DJ surexcité.</li><li>Les autres votent pour la meilleure interprétation.</li><li>Le gagnant marque 1 point.</li><li>À 5 points : couronne de boule à facettes !</li></ol>
+ </section>
+</aside>
+</div>
+<footer>DJ LULU’S · LE SEUL JEU OÙ LE MAUVAIS GOÛT EST UN TALENT.</footer>
+</main>
+<script>
+const labels={beauf:"DJ Beaufs de compétition",mariage:"DJ de mariage",ringard:"DJ Ringard",malaise:"Malaise en public",province:"DJ du 77",absurde:"N'importe quoi",incontrolable:"DJ à la 86",culte:"DJ de compét"};
+const cards=[
+["beauf","Attention mesdames, les célibataires sont en liberté ce soir !"],
+["beauf","Les beaux gosses devant, les jaloux derrière !"],
+["beauf","Ce soir, on est venus pour danser, pas pour rembourser le crédit !"],
+["beauf","Les filles, gardez vos numéros, les garçons arrivent !"],
+["beauf","On veut du déhanché, pas du repassage !"],
+["beauf","Ceux qui sont venus pour pécho, levez la main !"],
+["beauf","Les moches aussi ont le droit de danser, allez !"],
+["beauf","Y'a du lourd sur la piste, et je parle pas du buffet !"],
+["beauf","Les BG sont dans la place, les autres aussi apparemment !"],
+["beauf","on oublie le régime, les complexes et les lendemains !"],
+["mariage","Les célibataires, préparez-vous, on va faire une distribution de numéros !"],
+["mariage","Le marié est encore disponible pour les autographes !"],
+["mariage","Les témoins, on vous a vus boire depuis le vin d'honneur !"],
+["mariage","La prochaine danse est dédiée à tous ceux qui regrettent leur mariage !"],
+["mariage","On veut voir les papas danser, même ceux qui ont une sciatique !"],
+["mariage","Les mamans, montrez aux jeunes comment on faisait en 1987 !"],
+["mariage","Le buffet est fermé, maintenant c'est la piste qui nourrit !"],
+["mariage","Un tonnerre d'applaudissements pour les parents qui ont payé la soirée !"],
+["mariage","Attention, le prochain slow peut provoquer des demandes en mariage !"],
+["mariage","Les mariés, on vous laisse cinq minutes avant de vous remettre au travail !"],
+["malaise","Les couples qui se regardent encore dans les yeux, profitez-en, ça ne va pas durer !"],
+["malaise","Les célibataires, regardez autour de vous, il y a peut-être votre prochain problème !"],
+["malaise","Qui est venu avec son ex ? On veut des explications !"],
+["malaise","Les hommes mariés, rangez vos téléphones, vos femmes vous surveillent !"],
+["malaise","Les filles, si votre mec danse mieux que vous, il y a un problème !"],
+["malaise","On cherche les personnes qui ont embrassé quelqu'un ce soir !"],
+["malaise","Les célibataires désespérés, faites un petit signe !"],
+["malaise","Si votre belle-mère est dans la salle, faites semblant de ne pas me connaître !"],
+["malaise","Les couples qui ne dansent pas ensemble, on connaît la suite !"],
+["malaise","Un petit slow pour ceux qui ont encore une chance de sauver leur couple !"],
+["ringard","ET C'EST PARTIIIIIIII MON KIKI !"],
+["ringard","ATTENTION AU DÉCOLLAGE, ON QUITTE LA TERRE !"],
+["ringard","FAITES DU BRUIT, JE VEUX ENTENDRE LES VOISINS !"],
+["ringard","OHHHH MAIS QUEL TUBE MES AMIS !"],
+["ringard","ON EST PAS LÀ POUR COMPTER LES POINTS, ON EST LÀ POUR BOUGER LES FESSES !"],
+["ringard","ALLEZ, ON ENVOIE LA SAUCE !"],
+["ringard","C'EST DU LOURD, DU TRÈS TRÈS LOURD !"],
+["ringard","ON LÂCHE RIEN, MÊME SI LES GENOUX LÂCHENT !"],
+["ringard","JE VOUS SENS PAS, VOUS ÊTES EN GRÈVE OU QUOI ?"],
+["ringard","ET MAINTENANT, PLACE AUX PROFESSIONNELS DU DÉHANCHÉ !"],
+["province","Les mains en l'air, les portables dans les poches et les problèmes dehors !"],
+["province","Le fond de la salle, vous êtes vivants ou vous attendez le bus ?"],
+["province","On veut voir des gens qui transpirent, pas des mannequins de vitrine !"],
+["province","Le bar est ouvert, le dancefloor aussi, profitez de la vie !"],
+["province","Les filles à gauche, les garçons à droite, les indécis au milieu !"],
+["province","Celui qui ne danse pas est prié de faire semblant !"],
+["province","Ce soir, on est plus chauds qu'une baraque à frites en août !"],
+["province","Les chaussures qui collent au sol, c'est que la soirée commence !"],
+["province","Je veux voir vos plus belles têtes de vainqueurs !"],
+["province","On est peut-être dans une petite salle, mais dans nos cœurs on est à Ibiza !"],
+["absurde","Attention, le prochain morceau est déconseillé aux personnes ayant des problèmes de hanches !"],
+["absurde","Les personnes qui ont perdu leur dignité sont priées de venir la récupérer au bar !"],
+["absurde","Le service après-vente des genoux est ouvert jusqu'à 2 heures !"],
+["absurde","On recherche un danseur capable de faire le moonwalk sans tomber !"],
+["absurde","La sécurité nous informe qu'un déhanché sauvage circule dans la salle !"],
+["absurde","Attention, les calories brûlées seront remboursées par le DJ !"],
+["absurde","Les personnes qui connaissent les paroles, merci de ne pas massacrer la chanson !"],
+["absurde","On vient de détecter un niveau de beauferie jamais atteint dans cette commune !"],
+["absurde","Le prochain morceau est sponsorisé par les mutuelles santé !"],
+["absurde","Les personnes qui ont encore leur dignité peuvent quitter la salle maintenant !"],
+["incontrolable","EST-CE QU'IL Y A DES VIVANTS DANS CETTE SALLE ?"],
+["incontrolable","JE VEUX VOIR LES FESSES BOUGER, PAS LES SOURCILS !"],
+["incontrolable","ALLEZ, ON SE RÉVEILLE, C'EST PAS UNE SALLE D'ATTENTE !"],
+["incontrolable","ON VA FAIRE TREMBLER LES MURS ET LES PROTHÈSES !"],
+["incontrolable","QUI EST CHAUD POUR UNE PETITE CHENILLE DE 45 MINUTES ?"],
+["incontrolable","JE VEUX DES CRIS, DES LARMES ET DES PAILLETTES !"],
+["incontrolable","LE DJ EST EN FORME, LE PUBLIC UN PEU MOINS !"],
+["incontrolable","ON EST EN TRAIN DE VIVRE UN MOMENT HISTORIQUE… OU PAS !"],
+["incontrolable","LES PLUS TIMIDES, C'EST VOTRE MOMENT DE GLOIRE !"],
+["incontrolable","ALLEZ, ON FAIT UNE OVATION À CEUX QUI ONT ENCORE LEUR DENTIER !"],
+["culte","C'est que du bonheur, mes petites beautés !"],
+["culte","Envoyez les watts, faites chauffer les platines !"],
+["culte","On va mettre le feu à la baraque !"],
+["culte","Ça danse, ça transpire, ça vit !"],
+["culte","Je veux du soleil dans les cœurs et du Ricard dans les verres !"],
+["culte","Attention, ça va swinguer dans les chaumières !"],
+["culte","On n'est pas venus ici pour enfiler des perles !"],
+["culte","C'est la folie furieuse, c'est le festival du slip !"],
+["culte","Sortez les mouchoirs, ça va être émotionnellement disco !"],
+["culte","DJ Lulu's aux platines, vos voisins aux urgences !"]
+];
+const $=id=>document.getElementById(id);
+let deck=[],players=[{name:"Joueur 1",score:0}],seconds=30,timerId=null,audio=null,sounds=false;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function setTimer(){ $("timer").textContent=`${String(Math.floor(seconds/60)).padStart(2,"0")}:${String(seconds%60).padStart(2,"0")}` }
+function resetDeck(){let f=$("filter").value;deck=shuffle(cards.map((c,i)=>({category:c[0],phrase:c[1],id:i})).filter(c=>f==="all"||c.category===f));$("remaining").textContent=`${deck.length} cartes restantes`;$("category").textContent="Prêt à jouer";$("number").textContent="MICRO !";$("phrase").textContent="Pioche une carte et fais-nous regretter de t'avoir donné le micro."; $("tip").textContent="🎙️ Interprétation sérieuse obligatoire. Dignité facultative."}
+function draw(){if(!deck.length){$("category").textContent="Paquet terminé";$("number").textContent="BRAVO !";$("phrase").textContent="Vous avez survécu au bal du mauvais goût !";$("tip").textContent="Relance un paquet pour continuer la fête.";return}
+let c=deck.pop();$("category").textContent=labels[c.category];$("number").textContent=`CARTE ${c.id+1} / ${cards.length}`;$("phrase").textContent=c.phrase;$("tip").textContent=c.category==="defi"?"🎭 Défi : joue la scène à fond, sans rire !":"🎙️ Lis l'annonce avec le plus grand sérieux possible.";$("remaining").textContent=`${deck.length} cartes restantes`;if(sounds)beep(680,.09)}
+function renderScores(){let root=$("scores");root.replaceChildren();players.forEach((p,i)=>{let row=document.createElement("div");row.className="score-row";let n=document.createElement("span");n.className="name";n.textContent=p.name;let s=document.createElement("strong");s.textContent=p.score+" pt"+(p.score>1?"s":"");let minus=document.createElement("button");minus.textContent="−";minus.setAttribute("aria-label","Retirer un point à "+p.name);minus.onclick=()=>{p.score=Math.max(0,p.score-1);renderScores()};let plus=document.createElement("button");plus.textContent="+";plus.setAttribute("aria-label","Ajouter un point à "+p.name);plus.onclick=()=>{p.score++;renderScores();if(p.score===5)$("toast").textContent="🏆 "+p.name+" décroche la couronne de boule à facettes !";};row.append(n,s,minus,plus);root.append(row)})}
+function beep(freq=520,duration=.12){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();let o=audio.createOscillator(),g=audio.createGain();o.type="square";o.frequency.value=freq;g.gain.setValueAtTime(.08,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+duration);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+duration)}catch(e){}}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null}}
+$("draw").onclick=draw;
+$("restart").onclick=()=>{stopTimer();seconds=30;setTimer();resetDeck();$("toast").textContent="Paquet mélangé. Lulu's vous souhaite bonne chance !"};
+$("filter").onchange=()=>{resetDeck();$("toast").textContent="Catégorie sélectionnée."};
+$("speak").onclick=()=>{$("toast").textContent="Lecture vocale indisponible sur ce navigateur."};
+$("sound").onclick=()=>{sounds=!sounds;$("sound").textContent=sounds?"🔔 Bruitage : ON":"🔔 Bruitage : OFF";if(sounds)beep(800,.15)};
+$("party").onclick=()=>{document.body.classList.toggle("party");$("party").textContent=document.body.classList.contains("party")?"🪩 Couper la boule à facettes":"🪩 Mode boule à facettes"};
+$("fullscreen").onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch(e){$("toast").textContent="Plein écran non disponible ici."}};
+$("startTimer").onclick=()=>{if(timerId)return;if(seconds===0)seconds=30;timerId=setInterval(()=>{seconds--;setTimer();if(seconds<=0){stopTimer();$("toast").textContent="⏰ TEMPS ÉCOULÉ ! On applaudit le DJ !";if(sounds){beep(900,.2);setTimeout(()=>beep(500,.3),220)}}},1000)};
+$("pauseTimer").onclick=()=>{stopTimer();$("toast").textContent="Chrono en pause."};
+$("resetTimer").onclick=()=>{stopTimer();seconds=30;setTimer();$("toast").textContent="30 secondes au compteur."};
+$("addPlayer").onclick=()=>{let input=$("playerName"),name=input.value.trim();if(!name)return;if(players.length>=20){$("toast").textContent="Maximum 20 joueurs.";return}players.push({name,score:0});input.value="";renderScores()};
+$("playerName").onkeydown=e=>{if(e.key==="Enter")$("addPlayer").click()};
+$("resetScores").onclick=()=>{players.forEach(p=>p.score=0);renderScores();$("toast").textContent="Scores remis à zéro."};
+resetDeck();renderScores();setTimer();
+</script>
+<!-- VOIX DJ FORAIN -->
+<script>
+(()=>{
+const synth=window.speechSynthesis;
+if(!synth)return; // le message d'origine reste affiché au clic
+
+// Réglages : pitch = hauteur (0 à 2), rate = vitesse, intro/fin = phrases ajoutées
+const styles={
+ forain:{nom:"🎡 Forain",pitch:1.05,rate:1.12,
+  intro:["Approchez, approchez, mesdames et messieurs !","Et c'est reparti pour un tour !","Allez, on s'accroche, ça va secouer !"],
+  fin:["Allez, allez, allez !","Qui n'a pas son jeton ?","Encore un tour, encore un tour !"]},
+ ringard:{nom:"🕺 DJ ringard",pitch:.92,rate:.95,
+  intro:["Ouais, ouais, ouaiiis !","Salut les amis !","Attention, attention !"],
+  fin:["Que du bonheur !","Ça, c'est de la bombe !","Faites du bruiiit !"]}
+};
+
+// Menus de choix, ajoutés sous les boutons
+const box=document.createElement("div");
+box.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:13px";
+const styleSel=document.createElement("select"),voiceSel=document.createElement("select");
+styleSel.setAttribute("aria-label","Style d'annonce");
+voiceSel.setAttribute("aria-label","Voix");
+[styleSel,voiceSel].forEach(s=>{s.style.cssText="flex:1;min-width:180px;width:auto";box.append(s)});
+for(const k in styles)styleSel.add(new Option(styles[k].nom,k));
+$("toast").before(box);
+
+// Les voix françaises dépendent de l'appareil et arrivent parfois en retard
+let voices=[];
+function loadVoices(){
+ const choix=voiceSel.value;
+ voices=synth.getVoices().filter(v=>v.lang.toLowerCase().startsWith("fr"));
+ voiceSel.replaceChildren();
+ voices.forEach(v=>voiceSel.add(new Option(v.name,v.name)));
+ const homme=voices.find(v=>/thomas|paul|nicolas|henri|claude|daniel|male|homme/i.test(v.name)&&!/female/i.test(v.name));
+ const naturelle=voices.find(v=>/natural|premium|enhanced|améliorée|google/i.test(v.name));
+ const prefere=voices.find(v=>v.name===choix)||naturelle||homme||voices[0];
+ if(prefere)voiceSel.value=prefere.name;
+}
+loadVoices();
+synth.addEventListener?.("voiceschanged",loadVoices);
+
+let attente=null;
+function stopVoix(){clearTimeout(attente);synth.cancel()}
+const hasard=a=>a[Math.floor(Math.random()*a.length)];
+
+function annoncer(){
+ stopVoix();
+ const s=styles[styleSel.value];
+ // Les majuscules sont parfois épelées : on repasse en minuscules
+ const texte=$("phrase").textContent.toLocaleLowerCase("fr-FR");
+ const morceaux=[hasard(s.intro),...(texte.match(/[^,.!?…]+[,.!?…]*/g)||[texte]),hasard(s.fin)];
+ const dire=()=>morceaux.forEach((m,i)=>{
+  if(!m.trim())return;
+  const u=new SpeechSynthesisUtterance(m.trim());
+  const v=voices.find(v=>v.name===voiceSel.value);
+  if(v)u.voice=v;
+  u.lang=v?v.lang:"fr-FR";
+  // Intonation en montagnes russes d'un morceau à l'autre
+  u.pitch=Math.min(2,Math.max(0,s.pitch+(i%2?-.04:.08)));
+  u.rate=i===morceaux.length-1?s.rate*.85:s.rate;
+  u.volume=1;
+  synth.speak(u);
+ });
+ // Klaxon de manège, seulement si "Bruitage : ON"
+ if(sounds){
+  [0,180,360].forEach((d,i)=>setTimeout(()=>beep(i===2?880:660,i===2?.4:.12),d));
+  attente=setTimeout(dire,800);
+ }else dire();
+}
+
+$("speak").onclick=annoncer;
+// On coupe la voix quand on change de carte
+["draw","restart"].forEach(id=>$(id).addEventListener("click",stopVoix));
+$("filter").addEventListener("change",stopVoix);
+})();
+</script>
+<!-- VOIX ENREGISTRÉE + EFFET SONO DE FÊTE FORAINE -->
+<script>
+(()=>{
+const synthese=$("speak").onclick;
+const bouton=document.createElement("button");
+bouton.textContent="⏺ Enregistrer ma voix";
+document.querySelector(".fullscreenbar").append(bouton);
+const dit=t=>$("toast").textContent=t;
+
+// Sauvegarde dans le navigateur (en mémoire seulement si impossible)
+const memoire=new Map();let db=null;
+try{const r=indexedDB.open("djlulus-voix",1);r.onupgradeneeded=()=>r.result.createObjectStore("v");r.onsuccess=()=>db=r.result}catch(e){}
+const garder=(k,b)=>{memoire.set(k,b);try{db&&db.transaction("v","readwrite").objectStore("v").put(b,k)}catch(e){}};
+const relire=k=>new Promise(ok=>{if(memoire.has(k)||!db)return ok(memoire.get(k));const r=db.transaction("v").objectStore("v").get(k);r.onsuccess=()=>ok(r.result);r.onerror=()=>ok()});
+
+let source=null,sortie=null,rec=null,demande=0;
+function couper(){demande++;try{source&&source.stop();sortie&&sortie.disconnect()}catch(e){}source=sortie=null}
+
+async function jouer(blob,n){
+ audio=audio||new(window.AudioContext||window.webkitAudioContext)();
+ await audio.resume();
+ const data=await audio.decodeAudioData(await blob.arrayBuffer());
+ if(n!==demande)return;
+ source=audio.createBufferSource();source.buffer=data;
+ source.playbackRate.value=1.05;
+ const f=(type,freq)=>{const x=audio.createBiquadFilter();x.type=type;x.frequency.value=freq;return x};
+ const gain=v=>{const g=audio.createGain();g.gain.value=v;return g};
+ // Haut-parleur nasillard + écho
+ const haut=f("highpass",350),bas=f("lowpass",3800),echo=audio.createDelay(),retour=gain(.38),volEcho=gain(.55);
+ sortie=gain(1.1);echo.delayTime.value=.23;
+ source.connect(haut);haut.connect(bas);bas.connect(sortie);
+ bas.connect(echo);echo.connect(retour);retour.connect(echo);echo.connect(volEcho);volEcho.connect(sortie);
+ sortie.connect(audio.destination);source.start();
+}
+
+$("speak").onclick=async()=>{
+ if(rec)return;
+ couper();window.speechSynthesis?.cancel();
+ const n=demande,blob=await relire($("phrase").textContent);
+ if(n!==demande)return;
+ if(!blob)return synthese();
+ jouer(blob,n).catch(()=>dit("Impossible de lire cet enregistrement."));
+};
+
+bouton.onclick=async()=>{
+ if(rec){rec.stop();return}
+ couper();window.speechSynthesis?.cancel();
+ const phrase=$("phrase").textContent;
+ bouton.disabled=true;
+ try{
+  const flux=await navigator.mediaDevices.getUserMedia({audio:true});
+  const morceaux=[];rec=new MediaRecorder(flux);
+  rec.ondataavailable=e=>morceaux.push(e.data);
+  rec.onstop=()=>{garder(phrase,new Blob(morceaux,{type:rec.mimeType}));flux.getTracks().forEach(t=>t.stop());rec=null;bouton.textContent="⏺ Enregistrer ma voix";dit("Annonce enregistrée ! Cliquez sur « Le dire ».")};
+  rec.start();bouton.textContent="⏹ Stop";dit("Ça enregistre : lâchez-vous !");
+ }catch(e){rec=null;dit("Micro indisponible ou refusé.")}
+ bouton.disabled=false;
+};
+["draw","restart"].forEach(id=>$(id).addEventListener("click",()=>{couper();rec&&rec.stop()}));
+$("filter").addEventListener("change",()=>{couper();rec&&rec.stop()});
+})();
+</script>
+</body></html>
